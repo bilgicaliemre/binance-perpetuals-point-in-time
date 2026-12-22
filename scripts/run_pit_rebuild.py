@@ -65,6 +65,7 @@ DATA = os.path.join(ROOT, "data")
 BV = os.path.join(DATA, "binance_vision")
 
 FLOOR, SPLIT_LS, SPLIT_TREND = "2021-01-01", "2023-01-01", "2021-01-01"
+DATA_END = "2026-07-31"                                       # last day used in the paper
 COST_TREND, COST_FUND, COST_XMOM = 10.0, 10.0, 15.0          # = production, flat
 MIN_HISTORY_D, ALIVE_WINDOW_D, DVOL_WINDOW_D = 90, 7, 30
 
@@ -84,6 +85,7 @@ def load_panels():
     close = pd.read_csv(os.path.join(BV, "close_wide.csv"), index_col=0, parse_dates=True)
     dvol = pd.read_csv(os.path.join(BV, "dollarvol_wide.csv"), index_col=0, parse_dates=True)
     fund = pd.read_csv(os.path.join(BV, "funding_daily_wide.csv"), index_col=0, parse_dates=True)
+    close, dvol, fund = (x.loc[:DATA_END] for x in (close, dvol, fund))   # later downloads hold more days
 
     # hygiene: zero-volume placeholder rows + nonpositive closes -> NaN
     n_placeholder = int(((dvol.reindex_like(close) == 0) & close.notna()).sum().sum())
