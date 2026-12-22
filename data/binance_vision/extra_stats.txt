@@ -1,0 +1,28 @@
+Paired stationary block bootstrap, mean block 20 days, 2,000 draws, 2023-01-01 to 2026-07-31
+carry_prod: n=1308 Sharpe survivor +0.939, point-in-time -0.380, difference 1.319
+    seed 0: 95% interval 0.22 to 2.34; share of draws at or below zero 0.0070
+    seed 1: 95% interval 0.31 to 2.31; share of draws at or below zero 0.0060
+    seed 2: 95% interval 0.28 to 2.38; share of draws at or below zero 0.0065
+    seed 3: 95% interval 0.29 to 2.38; share of draws at or below zero 0.0075
+carry_orig: n=1308 Sharpe survivor +1.247, point-in-time -0.162, difference 1.410
+    seed 0: 95% interval 0.29 to 2.55; share of draws at or below zero 0.0080
+    seed 1: 95% interval 0.25 to 2.53; share of draws at or below zero 0.0075
+    seed 2: 95% interval 0.26 to 2.51; share of draws at or below zero 0.0070
+    seed 3: 95% interval 0.26 to 2.62; share of draws at or below zero 0.0090
+mom_prod: n=1308 Sharpe survivor +0.626, point-in-time +0.164, difference 0.463
+    seed 0: 95% interval -0.77 to 1.77; share of draws at or below zero 0.2505
+    seed 1: 95% interval -0.70 to 1.69; share of draws at or below zero 0.2415
+    seed 2: 95% interval -0.64 to 1.65; share of draws at or below zero 0.2400
+    seed 3: 95% interval -0.70 to 1.65; share of draws at or below zero 0.2510
+mix: n=935 Sharpe survivor +1.308, point-in-time +0.203, difference 1.105
+    seed 0: 95% interval -0.02 to 2.19; share of draws at or below zero 0.0260
+    seed 1: 95% interval 0.01 to 2.26; share of draws at or below zero 0.0240
+    seed 2: 95% interval -0.07 to 2.20; share of draws at or below zero 0.0300
+    seed 3: 95% interval -0.10 to 2.20; share of draws at or below zero 0.0305
+
+Universe overlap: 75 formation dates, 68 with 40 members (first with 40: 2020-11-30)
+  all dates: members on survivor list, mean 22.8, min 11, max 29; members that stopped trading by panel end, mean 3.8, max 10; mean members 38.6
+  2021 onward: members on survivor list, mean 23.6, min 16, max 29; members that stopped trading by panel end, mean 4.0, max 10; mean members 40.0
+  2023 onward: members on survivor list, mean 21.8, min 16, max 27; members that stopped trading by panel end, mean 3.1, max 10; mean members 40.0
+  last formation date: 2026-06-30 40 18 0
+saved figures/figure2_universe_overlap.png
