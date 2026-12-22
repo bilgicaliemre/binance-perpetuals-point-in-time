@@ -1,0 +1,124 @@
+
+==============================================================================
+A. ARCHIVE AND POINT-IN-TIME UNIVERSE
+==============================================================================
+manifest: 833 USDT-margined perpetual symbols, 40187 monthly archive files
+failed downloads file: []
+panels: close (2404, 832); nulled 48820 zero-volume placeholder cells; 832 symbols with any valid close; 832 with funding
+panel dates 2020-01-01 .. 2026-07-31
+  PIT top-40: universes from 2020-04-30 to 2026-06-30, 75 month-ends, 238 distinct symbols ever included
+  PIT top-20: universes from 2020-04-30 to 2026-06-30, 75 month-ends, 146 distinct symbols ever included
+top-40 members ever: 238; dead today (last traded close > 30 days before panel end): 41
+  includes ticker migrations, e.g. MATICUSDT in dead list: True | FTMUSDT: True | LUNAUSDT: True
+LUNA top-40 membership: 13 month-ends, 2021-04-30 .. 2022-04-30
+dead contracts in the whole archive (>=30 prints, last print >30 days before panel end): 151
+smallest 30-day median dollar volume of any top-40 member at formation, 2021 on: $35.8M
+
+raw-archive event checks (klines zips, not the cleaned panel):
+  LUNAUSDT: raw bars 2021-01-28 .. 2022-05-13; zero-volume bars 1; last traded bar 2022-05-12 (close 0.008, quote vol $5311.42M, 20,104,720 trades)
+    highest quote-volume day 2022-05-11: $28.810B, 60,648,072 trades, close 1.0902
+  REEFUSDT: raw bars 2021-02-22 .. 2026-07-31; zero-volume bars 555; last traded bar 2025-01-22 (close 0.00088, quote vol $3.06M, 24,010 trades)
+    highest quote-volume day 2024-10-15: $1.981B, 7,913,796 trades, close 0.003795
+  LABUSDT closes 2026-07-01..07-10: 07-01 8.89, 07-02 11.1, 07-03 5.97, 07-04 15.6, 07-05 16.6, 07-06 14.1, 07-07 5.75, 07-08 1.25, 07-09 1.14, 07-10 0.89
+    LAB 2026-07-08: quote vol $1.690B, 14,659,322 trades
+  LAB most negative daily funding: 2026-07-07 total -0.2883 from 24 events, most negative single event -0.0200
+
+funding cross-check, archive vs live-API cache (data/funding_wide.csv):
+  40 symbols x 2371 days; overlapping non-missing cells 83,521; max |diff| 7.65e-05; mean 1.0e-09
+  PIT top-6: universes from 2020-04-30 to 2026-06-30, 75 month-ends, 45 distinct symbols ever included
+
+==============================================================================
+B. TABLE 1 RECOMPUTED FROM CODE vs THE FROZEN RESULTS CSV (OOS = 2023-01-01 .. 2026-07-31)
+==============================================================================
+series                  n_OOS  SR_OOS  CSV_SR maxDD_OOS maxDD_2021+ CSV_DD_FULL
+SURV40 fund prod         1308  +0.939  +0.939    -0.246      -0.246      -0.246
+SURV40 xmom prod         1308  +0.626  +0.626    -0.181      -0.181      -0.181
+SURV40 fund plain        1308  +1.247  +1.247    -0.246      -0.497      -0.497
+SURV40 xmom plain        1308  +0.924  +0.924    -0.173      -0.173      -0.173
+PIT40 fund prod          1308  -0.380  -0.380    -0.723      -0.745      -0.745
+PIT40 xmom prod          1308  +0.164  +0.164    -0.170      -0.250      -0.250
+PIT40 fund plain         1308  -0.162  -0.162    -0.678      -0.784      -0.784
+PIT40 xmom plain         1308  -0.250  -0.250    -0.307      -0.339      -0.339
+PIT20 fund prod          1308  +0.062  +0.062    -0.659      -0.659      -0.659
+PIT20 xmom prod          1308  -0.001  -0.001    -0.212      -0.289      -0.288
+PIT20 fund plain         1308  +0.284  +0.284    -0.541      -0.541      -0.541
+PIT20 xmom plain         1308  -0.020  -0.020    -0.225      -0.238      -0.238
+SURV6 trend -             935  +0.600  +0.600    -0.173      -0.203      -0.203
+PIT6 trend -              935  +0.642  +0.642    -0.097      -0.147      -0.147
+SURV40 book prod          935  +1.308  +1.308    -0.070      -0.079      -0.079
+PIT40 book prod           935  +0.203  +0.203    -0.067      -0.119      -0.119
+PIT20 book prod           935  +0.420  +0.420    -0.095      -0.095      -0.095
+frozen CSV CUR-ORIG-pb funding OOS (originally validated data, plain buffer): 1.123 | CUR-ORIG funding prod OOS: 0.901
+frozen CSV CUR-ORIG trend FULL/IS/OOS (D23 windows): 0.81 0.608 1.04
+frozen CSV width-scaled wide-universe trend OOS: PIT40-bw 0.398 PIT20-bw 0.6
+OOS calendar: funding and momentum use a 7-day calendar (1,308 days); trend and book use weekdays (935 days)
+
+==============================================================================
+B2. DEFENSIVE (GUARDED) VARIANT AND STALE-WEIGHT CORRECTION, run_pit_capped.main() flow
+==============================================================================
+  PIT top-40 AGE>=365: universes 2021-01-31 .. 2026-06-30, 66 month-ends, 181 distinct symbols ever included
+  funding PIT40 plain, stale-weight corrected  SR_OOS -0.008 (CSV -0.008)  maxDD_2021+ -0.811 (CSV -0.811)
+  x-mom   PIT40 plain, stale-weight corrected  SR_OOS -0.109 (CSV -0.109)  maxDD_2021+ -0.280 (CSV -0.280)
+  funding guarded A (age+cap+exclusion) plain  SR_OOS +0.174 (CSV +0.174)  maxDD_2021+ -0.533 (CSV -0.533)
+  funding guarded A (age+cap+exclusion) prod   SR_OOS +0.096 (CSV +0.096)  maxDD_2021+ -0.372 (CSV -0.372)
+  funding B (age+cap only) plain              SR_OOS -0.147 (CSV -0.147)  maxDD_2021+ -0.729 (CSV -0.729)
+  funding B (age+cap only) prod               SR_OOS -0.215 (CSV -0.215)  maxDD_2021+ -0.571 (CSV -0.571)
+  x-mom   guarded A plain                     SR_OOS -0.286 (CSV -0.286)  maxDD_2021+ -0.370 (CSV -0.370)
+  x-mom   guarded A prod                      SR_OOS +0.171 (CSV +0.171)  maxDD_2021+ -0.314 (CSV -0.314)
+  x-mom   B (age+cap only) plain              SR_OOS -0.251 (CSV -0.251)  maxDD_2021+ -0.364 (CSV -0.364)
+  x-mom   B (age+cap only) prod               SR_OOS +0.031 (CSV +0.031)  maxDD_2021+ -0.327 (CSV -0.327)
+
+==============================================================================
+C. FIGURE F2 WEALTH, YEAR-BY-YEAR, CONCENTRATION (funding carry, production buffer)
+==============================================================================
+first nonzero daily return: survivor 2020-01-31, PIT 2020-05-01
+end wealth, compounded from series start (the values F2 labels): survivor 8.243  PIT 0.594
+value of each plotted line on its first plotted day, 2020-06-01: survivor 0.975  PIT 0.966
+end wealth of 1 dollar invested at the 2020-06-01 open: survivor 8.441  PIT 0.614
+end wealth of 1 dollar invested 2021-01-01: survivor 5.643  PIT 0.418
+  PIT40 funding prod raw   compounded by year: 2021 +34.8%, 2022 -18.7%, 2023 +7.0%, 2024 -35.0%, 2025 -26.2%, 2026 -25.8%
+  PIT40 funding prod raw   simple sum by year:  2021 +34.5%, 2022 -15.7%, 2023 +11.0%, 2024 -38.0%, 2025 -25.2%, 2026 -9.6%
+  SURV40 funding prod raw  compounded by year: 2021 +198.3%, 2022 +4.1%, 2023 +37.9%, 2024 +15.1%, 2025 -15.4%, 2026 +35.4%
+  SURV40 funding prod raw  simple sum by year:  2021 +118.2%, 2022 +6.5%, 2023 +33.2%, 2024 +15.6%, 2025 -14.8%, 2026 +32.7%
+  x-mom 2022 calendar-year return, by universe, buffer and scaling:
+    SURV40 prod : raw compounded -8.3%  vol-targeted compounded -0.5%
+    SURV40 plain: raw compounded +20.2%  vol-targeted compounded +11.5%
+    PIT40 prod : raw compounded -31.2%  vol-targeted compounded -15.4%
+    PIT40 plain: raw compounded -14.3%  vol-targeted compounded +0.5%
+largest single-contract share of gross exposure, PIT-40 production funding, 2021 on (n=2038 days): median 0.213, 95th percentile 0.388, days above 0.30: 416
+
+==============================================================================
+D. PAIRED STATIONARY BLOCK BOOTSTRAP OF THE SHARPE GAP (funding, production, OOS)
+==============================================================================
+n = 1308 days, 2023-01-01 .. 2026-07-31; point gap = +1.319 (survivor +0.939, PIT -0.380)
+  seed 0: 95% CI [+0.217, +2.343]   P(gap <= 0) = 0.0070
+  seed 1: 95% CI [+0.305, +2.307]   P(gap <= 0) = 0.0060
+  seed 2: 95% CI [+0.284, +2.385]   P(gap <= 0) = 0.0065
+
+==============================================================================
+E. PROBABILISTIC AND DEFLATED SHARPE, PIT six-coin trend, OOS; MINIMUM TRACK RECORD LENGTH
+==============================================================================
+DESIGN.md D54/D55 logged: n=935, ann SR 0.57, skew +0.34, kurt 11.6, PSR 0.820, DSR 0.404/0.155/0.037
+vol-targeted (the Table 1 series, SR 0.64): n=935 daily SR 0.0404 (ann sqrt252 0.642) skew +1.34 kurtosis 16.1  PSR(SR*=0) = 0.897
+    N=70, trial-SR sd 0.3: E[max null SR] = 0.72  DSR = 0.438
+    N=70, trial-SR sd 0.5: E[max null SR] = 1.20  DSR = 0.135
+    N=70, trial-SR sd 0.7: E[max null SR] = 1.68  DSR = 0.020
+raw, before vol targeting: n=935 daily SR 0.0267 (ann sqrt252 0.424) skew +0.28 kurtosis 10.3  PSR(SR*=0) = 0.793
+    N=70, trial-SR sd 0.3: E[max null SR] = 0.72  DSR = 0.283
+    N=70, trial-SR sd 0.5: E[max null SR] = 1.20  DSR = 0.067
+    N=70, trial-SR sd 0.7: E[max null SR] = 1.68  DSR = 0.008
+MinTRL, normal returns, one-sided 95%, true annual Sharpe 0.65: 1615 trading days = 6.4 years
+MinTRL, normal returns, one-sided 95%, true annual Sharpe 0.74: 1246 trading days = 4.9 years
+
+==============================================================================
+F. BASE-RATE TEST (scripts/run_base_rate.py main(), prints only)
+==============================================================================
+panels: close (2404, 832); nulled 48820 zero-volume placeholder cells; 832 symbols with any valid close; 832 with funding
+episodes: 462 on 258 contracts
+P(-50%/60d | signal)   = 0.245   (113/462)
+P(-50%/60d) uncond.    = 0.0882  (n=73,902 weekly contract-days)
+lift                   = 2.8x
+P(death<=90d | signal) = 0.050   (23/462)
+median fwd60 | signal  = -0.296   (uncond median -0.121)
+dead contracts: 151;  advertised in final 60 trading days: 20 (13%)
+
