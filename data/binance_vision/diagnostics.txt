@@ -1,0 +1,106 @@
+0. engine check: largest daily difference from the original functions
+   survivor list: production 3.5e-17, original 5.6e-17, corrected 5.6e-17
+   point-in-time: production 2.8e-17, original 1.1e-16, corrected 1.1e-16
+
+1. carry Sharpe ratio by buffer (survivor list, point-in-time, difference)
+   production 0.05  +0.94 -0.38 1.32   compound annual return +18.1% -23.6%
+   production 0.02  +1.18 -0.02 1.21   compound annual return +25.7% -12.3%
+   production 0.01  +1.23 -0.02 1.25   compound annual return +27.5% -11.4%
+   no buffer        +1.14 -0.09 1.24   compound annual return +25.9% -13.5%
+   original 0.05    +1.25 -0.16 1.41   compound annual return +28.7% -18.8%
+   corrected 0.05   +1.25 -0.01 1.26   compound annual return +29.7% -11.5%
+
+2. bootstrap of the difference (mean block 20 days, 2,000 draws, seeds 0 to 3)
+   production 0.05  seed 0: 0.22 to 2.34, share at or below zero 0.0070
+   production 0.05  seed 1: 0.31 to 2.31, share at or below zero 0.0060
+   production 0.05  seed 2: 0.28 to 2.38, share at or below zero 0.0065
+   production 0.05  seed 3: 0.29 to 2.38, share at or below zero 0.0075
+   corrected 0.05   seed 0: 0.14 to 2.35, share at or below zero 0.0140
+   corrected 0.05   seed 1: 0.16 to 2.31, share at or below zero 0.0155
+   corrected 0.05   seed 2: 0.17 to 2.37, share at or below zero 0.0115
+   corrected 0.05   seed 3: 0.15 to 2.37, share at or below zero 0.0115
+   no buffer        seed 0: 0.15 to 2.24, share at or below zero 0.0125
+   no buffer        seed 1: 0.20 to 2.25, share at or below zero 0.0065
+   no buffer        seed 2: 0.21 to 2.28, share at or below zero 0.0075
+   no buffer        seed 3: 0.19 to 2.27, share at or below zero 0.0090
+
+3. attribution of the summed net daily return, evaluation window
+   production: survivor list +0.67, point-in-time -0.62
+      by contract: off list, stopped -0.26, off list, trading -0.55, on the list +0.19
+      by position: long with 7-day funding below -1% -0.12, other long +0.01, short -0.50, entry cost on flat days -0.01
+      Sharpe ratio without the extreme-funding longs -0.48
+      largest losses: 1000PEPEUSDT -0.31, LABUSDT -0.22, MYXUSDT -0.17, REEFUSDT -0.16, 1000FLOKIUSDT -0.13, LINAUSDT -0.12, TRBUSDT -0.09, MOVEUSDT -0.08
+      largest gains: TIAUSDT +0.09, SOLUSDT +0.10, BLZUSDT +0.11, SIRENUSDT +0.17, BNBUSDT +0.24
+   corrected: survivor list +1.03, point-in-time -0.01
+      by contract: off list, stopped -0.13, off list, trading -0.13, on the list +0.24
+      by position: long with 7-day funding below -1% +0.09, other long +0.10, short -0.19, entry cost on flat days -0.01
+      Sharpe ratio without the extreme-funding longs -0.09
+      largest losses: MYXUSDT -0.20, REEFUSDT -0.17, 1000PEPEUSDT -0.15, 1000FLOKIUSDT -0.13, LINAUSDT -0.11, APTUSDT -0.10, TRBUSDT -0.10, LABUSDT -0.09
+      largest gains: INJUSDT +0.10, TIAUSDT +0.11, BLZUSDT +0.14, BNBUSDT +0.16, SIRENUSDT +0.40
+
+4. counterfactual universes (Sharpe ratio, production / corrected buffer)
+   survivor list                                    +0.94 / +1.25
+   point-in-time top 40                             -0.38 / -0.01
+   survivor list + stopped members                  +0.76 / +0.88
+   survivor list + off-list members still trading   -0.24 / +0.02
+   survivor list + all members                      -0.28 / -0.05
+   point-in-time without stopped contracts          -0.26 / +0.02
+   point-in-time, list members only                 +0.90 / +1.07
+
+5. lists fixed in advance: top 40 of one month-end, held to the end
+ list date  on survivor list  production  corrected
+2021-01-31                25        0.14      -0.02
+2021-02-28                27       -0.29      -0.60
+2021-03-31                26        0.61       0.47
+2021-04-30                26        0.74       0.67
+2021-05-31                28        0.72       0.59
+2021-06-30                26        1.08       0.84
+2021-07-31                25        1.01       0.92
+2021-08-31                28        0.68       0.68
+2021-09-30                28        0.46       0.61
+2021-10-31                29        0.95       1.16
+2021-11-30                26        0.99       0.90
+2021-12-31                26        1.13       1.75
+2022-01-31                26        1.10       1.49
+2022-02-28                29        0.95       1.09
+2022-03-31                28        0.31       0.57
+2022-04-30                26        0.14       0.09
+2022-05-31                27        0.36       0.57
+2022-06-30                27        0.42       0.71
+2022-07-31                26        0.87       1.23
+2022-08-31                28        0.60       0.96
+2022-09-30                26        0.77       1.05
+2022-10-31                29        0.88       0.89
+2022-11-30                27        0.33       0.51
+2022-12-31                24        0.32       0.55
+   24 lists; production: median 0.70, range -0.29 to 1.13, 23 above zero; corrected: median 0.69, range -0.60 to 1.75, 22 above zero
+   survivor list minus list of 31 December 2022: 0.62, seed 0: -0.41 to 1.65, share <= 0 0.121
+   survivor list minus list of 31 December 2022: 0.62, seed 1: -0.39 to 1.62, share <= 0 0.112
+   survivor list minus list of 31 December 2022: 0.62, seed 2: -0.38 to 1.61, share <= 0 0.115
+   survivor list minus list of 31 December 2022: 0.62, seed 3: -0.38 to 1.60, share <= 0 0.104
+   list of 31 December 2022 minus point-in-time: 0.70, seed 0: -0.47 to 1.88, share <= 0 0.123
+   list of 31 December 2022 minus point-in-time: 0.70, seed 1: -0.52 to 1.85, share <= 0 0.130
+   list of 31 December 2022 minus point-in-time: 0.70, seed 2: -0.45 to 1.86, share <= 0 0.138
+   list of 31 December 2022 minus point-in-time: 0.70, seed 3: -0.49 to 1.86, share <= 0 0.127
+
+6. extreme-funding cases, production buffer, calendar year (summed contributions)
+   LUNAUSDT       long: price -0.044 funding +0.001 (59 days); short: price +0.000 funding +0.000 (1 days)
+   TRBUSDT        long: price -0.025 funding +0.124 (53 days); short: price -0.095 funding +0.001 (38 days)
+   REEFUSDT       long: price -0.108 funding +0.012 (22 days); short: price -0.075 funding +0.011 (39 days)
+   MYXUSDT        long: price -0.179 funding +0.008 (31 days); short: price +0.000 funding +0.000 (0 days)
+   LABUSDT        long: price -0.561 funding +0.346 (54 days); short: price +0.000 funding +0.000 (6 days)
+   1000PEPEUSDT   long: price +0.000 funding +0.000 (0 days); short: price -0.330 funding +0.023 (983 days)
+   1000FLOKIUSDT  long: price -0.129 funding +0.004 (100 days); short: price -0.002 funding +0.000 (57 days)
+   LAB daily funding, percent: 26 May 0.0, 27 May 0.0, 28 May -0.1, 29 May -0.5, 30 May -0.7, 31 May -2.4, 01 Jun -9.7, 02 Jun -9.9, 03 Jun -17.0, 04 Jun -18.7, 05 Jun -0.4, 06 Jun 0.5, 07 Jun 0.1, 08 Jun 0.2, 09 Jun 0.1, 10 Jun 0.1, 11 Jun 0.2, 12 Jun 0.2, 13 Jun 0.1, 14 Jun 0.1, 15 Jun 0.0, 16 Jun 0.1, 17 Jun 0.1, 18 Jun 0.0, 19 Jun 0.0, 20 Jun 0.0, 21 Jun -0.2, 22 Jun -0.2, 23 Jun -0.8, 24 Jun -5.7, 25 Jun -3.8, 26 Jun -6.8, 27 Jun -11.4, 28 Jun -4.6, 29 Jun -9.7, 30 Jun -13.6, 01 Jul -5.5, 02 Jul -5.4, 03 Jul -8.2, 04 Jul -0.5, 05 Jul -0.9, 06 Jul -8.7, 07 Jul -28.8, 08 Jul -2.4
+
+7. base-rate test
+   episodes 462 on 258 contracts, crash rate 24.5%; weekly observations 73,902, crash rate 8.8%
+   95% interval, resampling contracts: 20.4% to 28.7%
+   matched on 30-day volatility decile: episodes 22.0% (386), comparison 13.2%, ratio 1.66
+   episodes in a contract that was in the point-in-time top 40: 26, of which 9 crashed
+   episodes with a complete 60-day window: 411, crash rate 24.6%
+   episodes by year: 2020: 5, 2021: 5, 2022: 18, 2023: 25, 2024: 28, 2025: 206, 2026: 175
+
+8. tickers that stopped for more than seven days and resumed
+   12: AERGOUSDT, AIAUSDT, BNXUSDT*, CTKUSDT, CVCUSDT, CVXUSDT, ICPUSDT*, LITUSDT*, MAVIAUSDT, PUMPUSDT*, SLPUSDT, TLMUSDT*   (* in the top 40 at some month-end)
+   point-in-time carry with the 90-day rule restarted after a gap: -0.39

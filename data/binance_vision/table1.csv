@@ -1,0 +1,24 @@
+row,universe,sharpe,annual_return
+"carry, production",survivor list,0.939,0.1813
+"carry, corrected",survivor list,1.251,0.2972
+"carry, original",survivor list,1.247,0.2871
+"momentum, production",survivor list,0.626,0.0658
+"momentum, corrected",survivor list,0.903,0.1005
+"momentum, original",survivor list,0.924,0.1033
+equal-risk mix,survivor list,1.308,0.0859
+"carry, production",top 40,-0.38,-0.2359
+"carry, corrected",top 40,-0.008,-0.1151
+"carry, original",top 40,-0.162,-0.1882
+"momentum, production",top 40,0.164,0.0124
+"momentum, corrected",top 40,-0.109,-0.0193
+"momentum, original",top 40,-0.25,-0.032
+equal-risk mix,top 40,0.203,0.011
+"carry, production",top 20,0.062,-0.1352
+"carry, corrected",top 20,0.156,-0.0792
+"carry, original",top 20,0.284,-0.0199
+"momentum, production",top 20,-0.001,-0.0065
+"momentum, corrected",top 20,-0.05,-0.0117
+"momentum, original",top 20,-0.02,-0.0083
+equal-risk mix,top 20,0.42,0.0236
+"trend, six contracts",survivor list,0.6,0.0667
+"trend, six contracts",top 6,0.642,0.0688
