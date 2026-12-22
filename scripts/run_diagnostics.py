@@ -123,6 +123,10 @@ def main():
         say(f"   {label:16s} {sharpe(a):+.2f} {sharpe(b):+.2f} {sharpe(a) - sharpe(b):.2f}"
             f"   compound annual return {growth[0]:+.1%} {growth[1]:+.1%}")
 
+    early = slice("2021-01-01", "2022-12-31")
+    for kind in ("production", "corrected"):
+        say(f"   2021 to 2022, {kind}: {sharpe(run(listed, kind)[early]):+.2f} {sharpe(run(mask, kind)[early]):+.2f}")
+
     say("\n2. bootstrap of the difference (mean block 20 days, 2,000 draws, seeds 0 to 3)")
     for label in ("production 0.05", "corrected 0.05", "no buffer"):
         a, b = series[label]
@@ -169,15 +173,18 @@ def main():
         rows.append((t.date(), len(members[t] & set(pit.CURRENT40)), sharpe(run(fixed)[OOS]),
                      sharpe(run(fixed, "corrected")[OOS])))
         if t == pd.Timestamp("2022-12-31"):
-            frozen = run(fixed)[OOS]
+            frozen, frozen_c = run(fixed)[OOS], run(fixed, "corrected")[OOS]
     fx = pd.DataFrame(rows, columns=["list date", "on survivor list", "production", "corrected"])
     say(fx.round(2).to_string(index=False))
     say(f"   {len(fx)} lists; production: median {fx.production.median():.2f}, range {fx.production.min():.2f} to "
         f"{fx.production.max():.2f}, {(fx.production > 0).sum()} above zero; corrected: median {fx.corrected.median():.2f}, "
         f"range {fx.corrected.min():.2f} to {fx.corrected.max():.2f}, {(fx.corrected > 0).sum()} above zero")
     a, b = series["production 0.05"]
+    ac, bc = series["corrected 0.05"]
     for name, x, y in (("survivor list minus list of 31 December 2022", a, frozen),
-                       ("list of 31 December 2022 minus point-in-time", frozen, b)):
+                       ("list of 31 December 2022 minus point-in-time", frozen, b),
+                       ("corrected buffer: survivor list minus that list", ac, frozen_c),
+                       ("corrected buffer: that list minus point-in-time", frozen_c, bc)):
         for seed in range(4):
             _, lo, hi, p = paired_block_bootstrap(x.values, y.values, seed=seed)
             say(f"   {name}: {sharpe(x) - sharpe(y):.2f}, seed {seed}: {lo:.2f} to {hi:.2f}, share <= 0 {p:.3f}")
@@ -193,6 +200,15 @@ def main():
         say(f"   {sym:14s} long: price {price[sym][y][lo_].sum():+.3f} funding {funding[sym][y][lo_].sum():+.3f} "
             f"({lo_.sum()} days); short: price {price[sym][y][sh_].sum():+.3f} funding {funding[sym][y][sh_].sum():+.3f} "
             f"({sh_.sum()} days)")
+    f7 = fund.rolling(7).mean()
+    for sym, lo_day, hi_day in (("LUNAUSDT", "2022-04-25", "2022-05-12"), ("TRBUSDT", "2023-08-01", "2024-01-10"),
+                                ("REEFUSDT", "2024-08-25", "2024-10-25"), ("MYXUSDT", "2025-05-01", "2025-12-31"),
+                                ("LABUSDT", "2026-05-20", "2026-07-10")):
+        x = f7[sym][lo_day:hi_day]
+        on = x.index[x < -0.01]
+        first = [d for i, d in enumerate(on) if i == 0 or (d - on[i - 1]).days > 7]
+        say(f"   {sym} lowest 7-day funding {x.min():.2%} a day; below -1% from: "
+            + (", ".join(f"{d:%d %b %Y}" for d in first) or "never"))
     say("   LAB daily funding, percent: " + ", ".join(
         f"{d:%d %b} {v * 100:.1f}" for d, v in fund["LABUSDT"]["2026-05-26":"2026-07-08"].items()))
 
