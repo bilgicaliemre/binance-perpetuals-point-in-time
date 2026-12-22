@@ -9,6 +9,8 @@
    no buffer        +1.14 -0.09 1.24   compound annual return +25.9% -13.5%
    original 0.05    +1.25 -0.16 1.41   compound annual return +28.7% -18.8%
    corrected 0.05   +1.25 -0.01 1.26   compound annual return +29.7% -11.5%
+   2021 to 2022, production: +1.83 +0.30
+   2021 to 2022, corrected: +1.17 -0.53
 
 2. bootstrap of the difference (mean block 20 days, 2,000 draws, seeds 0 to 3)
    production 0.05  seed 0: 0.22 to 2.34, share at or below zero 0.0070
@@ -82,6 +84,14 @@
    list of 31 December 2022 minus point-in-time: 0.70, seed 1: -0.52 to 1.85, share <= 0 0.130
    list of 31 December 2022 minus point-in-time: 0.70, seed 2: -0.45 to 1.86, share <= 0 0.138
    list of 31 December 2022 minus point-in-time: 0.70, seed 3: -0.49 to 1.86, share <= 0 0.127
+   corrected buffer: survivor list minus that list: 0.70, seed 0: -0.41 to 1.88, share <= 0 0.106
+   corrected buffer: survivor list minus that list: 0.70, seed 1: -0.33 to 1.82, share <= 0 0.084
+   corrected buffer: survivor list minus that list: 0.70, seed 2: -0.39 to 1.83, share <= 0 0.095
+   corrected buffer: survivor list minus that list: 0.70, seed 3: -0.35 to 1.84, share <= 0 0.099
+   corrected buffer: that list minus point-in-time: 0.55, seed 0: -0.74 to 1.76, share <= 0 0.190
+   corrected buffer: that list minus point-in-time: 0.55, seed 1: -0.68 to 1.69, share <= 0 0.199
+   corrected buffer: that list minus point-in-time: 0.55, seed 2: -0.71 to 1.71, share <= 0 0.194
+   corrected buffer: that list minus point-in-time: 0.55, seed 3: -0.72 to 1.75, share <= 0 0.190
 
 6. extreme-funding cases, production buffer, calendar year (summed contributions)
    LUNAUSDT       long: price -0.044 funding +0.001 (59 days); short: price +0.000 funding +0.000 (1 days)
@@ -91,6 +101,11 @@
    LABUSDT        long: price -0.561 funding +0.346 (54 days); short: price +0.000 funding +0.000 (6 days)
    1000PEPEUSDT   long: price +0.000 funding +0.000 (0 days); short: price -0.330 funding +0.023 (983 days)
    1000FLOKIUSDT  long: price -0.129 funding +0.004 (100 days); short: price -0.002 funding +0.000 (57 days)
+   LUNAUSDT lowest 7-day funding -0.80% a day; below -1% from: never
+   TRBUSDT lowest 7-day funding -6.36% a day; below -1% from: 08 Sep 2023, 25 Oct 2023, 09 Nov 2023, 30 Dec 2023
+   REEFUSDT lowest 7-day funding -1.32% a day; below -1% from: 16 Sep 2024, 16 Oct 2024
+   MYXUSDT lowest 7-day funding -12.43% a day; below -1% from: 24 Jun 2025, 04 Aug 2025, 09 Sep 2025, 02 Oct 2025
+   LABUSDT lowest 7-day funding -8.41% a day; below -1% from: 01 Jun 2026, 25 Jun 2026
    LAB daily funding, percent: 26 May 0.0, 27 May 0.0, 28 May -0.1, 29 May -0.5, 30 May -0.7, 31 May -2.4, 01 Jun -9.7, 02 Jun -9.9, 03 Jun -17.0, 04 Jun -18.7, 05 Jun -0.4, 06 Jun 0.5, 07 Jun 0.1, 08 Jun 0.2, 09 Jun 0.1, 10 Jun 0.1, 11 Jun 0.2, 12 Jun 0.2, 13 Jun 0.1, 14 Jun 0.1, 15 Jun 0.0, 16 Jun 0.1, 17 Jun 0.1, 18 Jun 0.0, 19 Jun 0.0, 20 Jun 0.0, 21 Jun -0.2, 22 Jun -0.2, 23 Jun -0.8, 24 Jun -5.7, 25 Jun -3.8, 26 Jun -6.8, 27 Jun -11.4, 28 Jun -4.6, 29 Jun -9.7, 30 Jun -13.6, 01 Jul -5.5, 02 Jul -5.4, 03 Jul -8.2, 04 Jul -0.5, 05 Jul -0.9, 06 Jul -8.7, 07 Jul -28.8, 08 Jul -2.4
 
 7. base-rate test
